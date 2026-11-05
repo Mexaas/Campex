@@ -68,6 +68,9 @@ impl EventHandler for Handler {
         if message.author.bot {
             return;
         }
+        if let Err(why) = utils::is_spammer::run(&ctx, &message).await {
+            println!("utils::is_spammer::run event error => {why:?}");
+        }
         let filtered_general: Vec<String> = utils::filter_general::run(&message).await;
         let filtered_content: Vec<String> = utils::filter_content::run(&message).await;
 
