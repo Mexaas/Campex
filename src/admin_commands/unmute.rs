@@ -5,7 +5,8 @@ use serenity::all::{
     CreateInteractionResponse,
     CommandDataOptionValue,
     EditMember,
-    UserId
+    UserId,
+    CreateMessage
 };
 
 pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), serenity::Error> {
@@ -30,6 +31,11 @@ pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), sere
     };
     if let Err(why) = guild_id.edit_member(&ctx.http, target_user, edit).await {
         println!("Backend modules::unmute::run edit_member error => {why:?}");
+    }
+    let dm_builder = CreateMessage::new()
+        .content(format!("# :loud_sound: Вам вернули звук\n:black_small_square: Вам вернул звук модератор: <@{}>", command.user.id));
+    if let Err(why) = target_user.dm(&ctx.http, dm_builder).await {
+        println!("Backend modules::mute::run dm_send error => {why:?}");
     }
 
     let builder = CreateInteractionResponseMessage::new()

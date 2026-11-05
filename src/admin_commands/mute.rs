@@ -6,7 +6,8 @@ use serenity::all::{
     CommandDataOptionValue,
     Timestamp,
     EditMember,
-    UserId
+    UserId,
+    CreateMessage
 };
 
 pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), serenity::Error> {
@@ -64,6 +65,12 @@ pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), sere
     if let Err(why) = guild_id.edit_member(&ctx.http, target_user, edit).await {
         println!("Backend modules::mute::run edit_member error => {why:?}");
     }
+    let dm_builder = CreateMessage::new()
+        .content(format!("# :mute: Вам отключили звук\n:black_small_square: Вам отключил звук модератор: <@{}>, по причине: ` {} `", command.user.id, reason));
+    if let Err(why) = target_user.dm(&ctx.http, dm_builder).await {
+        println!("Backend modules::mute::run dm_send error => {why:?}");
+    }
+
     let builder = CreateInteractionResponseMessage::new()
         .content(format!("# :lock: Действие с <@{}>\nУчастник был ` заглушён `, по причине: ` {} `\nДлительность: ` {} ` минут", target_user, reason, duration))
         .ephemeral(true);

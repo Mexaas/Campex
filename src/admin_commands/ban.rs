@@ -3,6 +3,7 @@ use serenity::all::{
     CommandInteraction,
     UserId,
     RoleId,
+    CreateMessage,
     CommandDataOptionValue,
     CreateInteractionResponse,
     CreateInteractionResponseMessage
@@ -20,12 +21,24 @@ pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), sere
         RoleId::new(1579775370809573477)
     ];
     let mut target_user: Option<UserId> = None;
-
-    if let Some(option) = command.data.options.iter().find(|opt| opt.name == "target_user") {
-        if let CommandDataOptionValue::User(val) = option.value {
-            target_user = Some(val);
+    let mut reason: &str = "Нет";
+    
+    for option in &command.data.options {
+        match option.name.as_str() {
+            "target_user" => {
+                if let CommandDataOptionValue::User(value) = option.value {
+                    target_user = Some(value);
+                }
+            },
+            "reason" => {
+                if let CommandDataOptionValue::String(ref value) = option.value {
+                    reason = value;
+                }
+            }
+            _ => {}
         }
     }
+
     if let Some(target_user_id) = target_user {
         if command.user.id == target_user_id {
             let myself_builder = CreateInteractionResponseMessage::new()
@@ -38,12 +51,11 @@ pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), sere
             }
             return Ok(());
         }
-
         if let Some(guild_id) = command.guild_id {
             if let Ok(user) = guild_id.member(&ctx.http, target_user_id).await {
                 let success_builder = CreateInteractionResponseMessage::new()
                     .content(
-                        format!("# :satellite: Блокировка\nПользователь <@{}> был заблокирован", user.user.id)
+                        format!("# :satellite: Блокировка\nПользователь <@{}> был заблокирован по причине: ` {} `", user.user.id, reason)
                     )
                     .ephemeral(true);
                 let response = CreateInteractionResponse::Message(success_builder);
@@ -61,6 +73,12 @@ pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), sere
                     if let Err(why) = user.add_role(&ctx.http, add_role).await {
                         println!("admin_commands::ban::run add_role error => {why:?}");
                     }
+                }
+
+                let dm_builder = CreateMessage::new()
+                    .content(format!("# :lock: Вы были заблокированы\n:black_small_square: Вас заблокировал модератор: <@{}>, по причине: ` {} `\n:black_small_square: Вам доступен только один текстовый канал, с подробной информацией", command.user.id, reason));
+                if let Err(why) = target_user_id.dm(&ctx.http, dm_builder).await {
+                    println!("Backend modules::mute::run dm_send error => {why:?}");
                 }
             }
         }

@@ -80,6 +80,18 @@ pub async fn run(ctx: &Context) {
                 .description_localized("en-US", "User to be banned")
                 .description_localized("en-GB", "User to be banned")
                 .required(true)
+            )
+            .add_option(
+                CreateCommandOption::new(
+                    CommandOptionType::String, "reason", "ban reason"
+                )
+                .name_localized("ru", "причина")
+                .name_localized("en-US", "reason")
+                .name_localized("en-GB", "reason")
+                .description_localized("ru", "Причина блокировки")
+                .description_localized("en-US", "Ban reason")
+                .description_localized("en-GB", "Ban reason")
+                .required(false)
             ),
 
         CreateCommand::new("unban_command")

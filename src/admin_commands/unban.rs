@@ -3,6 +3,7 @@ use serenity::all::{
     CommandInteraction,
     UserId,
     RoleId,
+    CreateMessage,
     CommandDataOptionValue,
     CreateInteractionResponse,
     CreateInteractionResponseMessage
@@ -57,6 +58,11 @@ pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), sere
 
                 if let Err(why) = command.create_response(&ctx.http, response).await {
                     println!("admin_commands::ban::run create_response error => {why:?}");
+                }
+                let dm_builder = CreateMessage::new()
+                    .content(format!("# :unlock: Вы были разблокированы\n:black_small_square: Вас разблокировал модератор: <@{}>", command.user.id));
+                if let Err(why) = target_user_id.dm(&ctx.http, dm_builder).await {
+                    println!("Backend modules::mute::run dm_send error => {why:?}");
                 }
             }
         }
