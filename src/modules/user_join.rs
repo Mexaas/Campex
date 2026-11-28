@@ -1,0 +1,62 @@
+use serenity::all::{Member, Context, RoleId, CreateMessage, ChannelId};
+use std::time::Duration;
+use std::collections::HashMap;
+
+pub async fn run(ctx: &Context, member: &Member) -> Result<(), serenity::Error> {
+    let role_id = RoleId::new(1567112483112747028);
+
+    if let Err(why) = member.add_role(&ctx.http, role_id).await {
+        println!("Backend modules::user_join.rs::run error => {why:?}");
+    }
+    let target_channels: HashMap<&str, Vec<ChannelId>> = HashMap::from([
+        ("into_channels", vec![
+         ChannelId::new(1464612977385803799),
+         ChannelId::new(1568335726364598432)
+        ]),
+
+        ("announce_channels", vec![
+         ChannelId::new(1464614371010285714)
+        ])
+    ]);
+
+    let async_member = member.clone();
+    let http = ctx.http.clone();
+    tokio::spawn(async move {
+        tokio::time::sleep(Duration::from_secs(20)).await;
+        
+        let into_links = target_channels
+            .get("into_channels")
+            .map(|channels_id| {
+                channels_id.iter()
+                    .map(|id| format!("<#{}>", id)) 
+                    .collect::<Vec<String>>()
+                    .join(", ")
+            })
+            .unwrap_or_default();
+        let builder_format = format!(
+            "# :bell: Оповещение\n<@{}>, не забудьте посетить каналы: {}",
+            async_member.user.id,
+            into_links
+        );
+
+        if let Some(announce_list) = target_channels.get("announce_channels") {
+            for channel_id in announce_list {
+                let builder = CreateMessage::new().content(&builder_format);
+
+                match channel_id.send_message(&http, builder).await {
+                    Ok(message) => {
+                        tokio::time::sleep(Duration::from_secs(10)).await;
+
+                        if let Err(why) = message.delete(&http).await {
+                            println!("Backend modules::user_join::run delete_message error => {why:?}")
+                        }
+                    }
+                    Err(why) => {
+                        println!("Backend modules::user_join::run send_message error => {why:?}")
+                    }
+                }
+            }
+        }
+    });
+    Ok(())
+}
