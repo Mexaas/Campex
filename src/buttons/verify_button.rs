@@ -7,8 +7,11 @@ use serenity::all::{
 };
 
 pub async fn run(ctx: &Context, component: &ComponentInteraction) -> Result<(), serenity::Error> {
-    let roles_id: [RoleId; 2] = [
-        RoleId::new(1576176219026624512), // verified   role
+    let new_roles_id: [RoleId; 2] = [
+        RoleId::new(1576176219026624512), // access role
+        RoleId::new(1574134757997158540)  // guest role
+    ];
+    let delete_roles_id: [RoleId; 1] = [
         RoleId::new(1576176120976506920)  // unverified role
     ];
 
@@ -20,11 +23,11 @@ pub async fn run(ctx: &Context, component: &ComponentInteraction) -> Result<(), 
     match component.create_response(&ctx.http, response).await {
         Ok(_) => {
             if let Some(member) = &component.member {
-                if let Err(why) = member.add_role(&ctx.http, roles_id[0]).await {
+                if let Err(why) = member.add_roles(&ctx.http, &new_roles_id).await {
                     println!("buttons::verify_button::run add_role error => {why:?}");
                 }
 
-                if let Err(why) = member.remove_role(&ctx.http, roles_id[1]).await {
+                if let Err(why) = member.remove_roles(&ctx.http, &delete_roles_id).await {
                     println!("buttons::verify_button::run add_role error => {why:?}");
                 }
             }
