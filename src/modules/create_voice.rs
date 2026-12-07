@@ -10,12 +10,11 @@ use serenity::all::{
 };
 
 pub async fn run(ctx: &Context, new: &VoiceState, old: Option<&VoiceState>) -> Result<(), serenity::Error> {
-    const NOT_TARGET_CHANNELS: [ChannelId; 2] = [
-        ChannelId::new(1464615437898744046),
-        ChannelId::new(1464627527103545417)
+    const NOT_TARGET_CHANNELS: [ChannelId; 1] = [
+        ChannelId::new(1579541345675116605)
     ];
-    const CREATE_CHANNEL_ID: u64 = 1464615437898744046;
-    const CREATE_CHANNEL_CATEGORY_ID: u64 = 1464615368717766686;
+    const CREATE_CHANNEL_ID: u64 = 1579541345675116605;
+    const CREATE_CHANNEL_CATEGORY_ID: u64 = 1579200323153698887;
     let create_channel_id = ChannelId::new(CREATE_CHANNEL_ID);
     let create_channel_category_id = ChannelId::new(CREATE_CHANNEL_CATEGORY_ID);
 
