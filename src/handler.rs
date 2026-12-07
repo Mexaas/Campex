@@ -33,6 +33,7 @@ impl EventHandler for Handler {
 
         if let Interaction::Command(command) = &body {
             let result = match command.data.name.as_str() {
+                "создать_верификацию" => admin_commands::set_verify::run(&ctx, &command).await,
                 "правила" => user_commands::rules::run(&ctx, &command).await,
                 "помощь" => user_commands::help::run(&ctx, &command).await,
                 "новый_текст" => admin_commands::add_text::run(&ctx, &command).await,

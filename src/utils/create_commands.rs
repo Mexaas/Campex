@@ -4,6 +4,12 @@ pub async fn run(ctx: &Context) {
     let guild_id: GuildId = GuildId::new(1573313813024088094);
 
     let slash_commands: Vec<CreateCommand> = vec![
+        CreateCommand::new("создать_верификацию")
+            .description("Создает роутер верификаций")
+            .default_member_permissions(
+                Permissions::ADMINISTRATOR
+            ),
+
         CreateCommand::new("помощь")
             .description("Выводит все команды бота"),
 
