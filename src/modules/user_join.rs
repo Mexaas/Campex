@@ -10,7 +10,8 @@ pub async fn run(ctx: &Context, member: &Member) -> Result<(), serenity::Error> 
     }
     let target_channels: HashMap<&str, Vec<ChannelId>> = HashMap::from([
         ("into_channels", vec![
-         ChannelId::new(1573313813024088097),
+         ChannelId::new(1579868221606072421),
+         ChannelId::new(1579873666907250749),
          ChannelId::new(1574851548368871464)
         ]),
 
