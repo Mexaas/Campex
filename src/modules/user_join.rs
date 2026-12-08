@@ -23,6 +23,7 @@ pub async fn run(ctx: &Context, member: &Member) -> Result<(), serenity::Error> 
     let http = ctx.http.clone();
     let role_id_copy = role_id.clone();
     tokio::spawn(async move {
+        tokio::time::sleep(Duration::from_secs(30)).await;
         let into_links = target_channels
             .get("into_channels")
             .map(|channels_id| {
@@ -44,8 +45,6 @@ pub async fn run(ctx: &Context, member: &Member) -> Result<(), serenity::Error> 
 
                 match channel_id.send_message(&http, builder).await {
                     Ok(message) => {
-                        tokio::time::sleep(Duration::from_secs(30)).await;
-
                         if async_member.roles.contains(&role_id_copy) {
                             break;
                         }
