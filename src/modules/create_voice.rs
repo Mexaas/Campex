@@ -48,7 +48,10 @@ pub async fn run(ctx: &Context, new: &VoiceState, old: Option<&VoiceState>) -> R
             if new_channel_id == create_channel_id {
                 if let Some(ref member) = new.member {
                     let permissions = vec![PermissionOverwrite {
-                        allow: Permissions::MANAGE_CHANNELS,
+                        allow: Permissions::MANAGE_CHANNELS
+                            | Permissions::SET_VOICE_CHANNEL_STATUS
+                            | Permissions::MUTE_MEMBERS
+                            | Permissions::DEAFEN_MEMBERS,
                         deny: Permissions::empty(),
                         kind: PermissionOverwriteType::Member(new.user_id)
                     }];
