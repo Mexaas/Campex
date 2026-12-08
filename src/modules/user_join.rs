@@ -3,27 +3,26 @@ use std::time::Duration;
 use std::collections::HashMap;
 
 pub async fn run(ctx: &Context, member: &Member) -> Result<(), serenity::Error> {
-    let role_id = RoleId::new(1567112483112747028);
+    let role_id = RoleId::new(1576176120976506920);
 
     if let Err(why) = member.add_role(&ctx.http, role_id).await {
         println!("Backend modules::user_join.rs::run error => {why:?}");
     }
     let target_channels: HashMap<&str, Vec<ChannelId>> = HashMap::from([
         ("into_channels", vec![
-         ChannelId::new(1464612977385803799),
-         ChannelId::new(1568335726364598432)
+         ChannelId::new(1573313813024088097),
+         ChannelId::new(1574851548368871464)
         ]),
 
         ("announce_channels", vec![
-         ChannelId::new(1464614371010285714)
+         ChannelId::new(1576192019829755966)
         ])
     ]);
 
     let async_member = member.clone();
     let http = ctx.http.clone();
+    let role_id_copy = role_id.clone();
     tokio::spawn(async move {
-        tokio::time::sleep(Duration::from_secs(20)).await;
-        
         let into_links = target_channels
             .get("into_channels")
             .map(|channels_id| {
@@ -45,7 +44,11 @@ pub async fn run(ctx: &Context, member: &Member) -> Result<(), serenity::Error> 
 
                 match channel_id.send_message(&http, builder).await {
                     Ok(message) => {
-                        tokio::time::sleep(Duration::from_secs(10)).await;
+                        tokio::time::sleep(Duration::from_secs(30)).await;
+
+                        if async_member.roles.contains(&role_id_copy) {
+                            break;
+                        }
 
                         if let Err(why) = message.delete(&http).await {
                             println!("Backend modules::user_join::run delete_message error => {why:?}")
