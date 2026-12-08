@@ -30,6 +30,34 @@ pub async fn run(ctx: &Context) {
                 .required(true)
             ),
 
+        CreateCommand::new("бан")
+            .description("Блокировка участника")
+            .default_member_permissions(
+                Permissions::ADMINISTRATOR
+            )
+            .add_option(
+                CreateCommandOption::new(
+                    CommandOptionType::User, "target_user", "ban target user"
+                )
+                .name_localized("ru", "пользователь")
+                .description_localized("ru", "Пользователь, который будет заблокирован")
+                .required(true)
+            ),
+
+        CreateCommand::new("разбан")
+            .description("Разблокировка участника")
+            .default_member_permissions(
+                Permissions::ADMINISTRATOR
+            )
+            .add_option(
+                CreateCommandOption::new(
+                    CommandOptionType::User, "target_user", "unban target user"
+                )
+                .name_localized("ru", "пользователь")
+                .description_localized("ru", "Пользователь, который будет разблокирован")
+                .required(true)
+            ),
+
         CreateCommand::new("мут")
             .description("Перевод участника в режим заглушки")
             .default_member_permissions(
