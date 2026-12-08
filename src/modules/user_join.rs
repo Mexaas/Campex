@@ -21,9 +21,8 @@ pub async fn run(ctx: &Context, member: &Member) -> Result<(), serenity::Error> 
 
     let async_member = member.clone();
     let http = ctx.http.clone();
-    let role_id_copy = role_id.clone();
     tokio::spawn(async move {
-        tokio::time::sleep(Duration::from_secs(20)).await;
+        tokio::time::sleep(Duration::from_secs(40)).await;
 
         let into_links = target_channels
             .get("into_channels")
@@ -44,12 +43,9 @@ pub async fn run(ctx: &Context, member: &Member) -> Result<(), serenity::Error> 
             for channel_id in announce_list {
                 let builder = CreateMessage::new().content(&builder_format);
 
-                if async_member.roles.contains(&role_id_copy) {
-                    break;
-                }
                 match channel_id.send_message(&http, builder).await {
                     Ok(message) => {
-                        tokio::time::sleep(Duration::from_secs(10)).await;
+                        tokio::time::sleep(Duration::from_secs(20)).await;
 
                         if let Err(why) = message.delete(&http).await {
                             println!("Backend modules::user_join::run delete_message error => {why:?}")
