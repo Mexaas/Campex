@@ -11,7 +11,11 @@ use serenity::all::{
 
 pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), serenity::Error> {
     let message_builder = CreateMessage::new()
-        .content(format!("# :bell: Верификация\n- Получите доступ к ` функционалу ` сервера, нажав на кнопку снизу"))
+        .content(
+            format!(
+                "# :flag_ru: Верификация\n:black_small_square: Нажмите на кнопку снизу, чтобы получить доступ к функционалу сервера\n\n# :flag_us: Verification\n:black_small_square: Click the button, to gain access to the server"
+            )
+        )
         .button(
             CreateButton::new("verify_button")
                 .custom_id("VERIFY_BUTTON")

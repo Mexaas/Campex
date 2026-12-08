@@ -16,7 +16,7 @@ pub async fn run(ctx: &Context, component: &ComponentInteraction) -> Result<(), 
     ];
 
     let builder = CreateInteractionResponseMessage::new()
-        .content(format!("# :white_check_mark: Успех\n- Вы ` успешно ` верифицированы"))
+        .content(format!("# :flag_ru: Вы успешно авторизовались!\n:black_small_square: Перенаправляем вас на сервер...\n# :flag_us: Verification is success\n:black_small_square: Moving you to server..."))
         .ephemeral(true);
     let response = CreateInteractionResponse::Message(builder);
 
