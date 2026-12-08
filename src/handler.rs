@@ -12,7 +12,6 @@ use crate::user_commands;
 use crate::admin_commands;
 use crate::modules;
 use crate::utils;
-use crate::buttons;
 use crate::handlers;
 
 pub struct Handler;
@@ -33,6 +32,8 @@ impl EventHandler for Handler {
 
         if let Interaction::Command(command) = &body {
             let result = match command.data.name.as_str() {
+                "бан" => admin_commands::ban::run(&ctx, &command).await,
+                "разбан" => admin_commands::unban::run(&ctx, &command).await,
                 "создать_верификацию" => admin_commands::set_verify::run(&ctx, &command).await,
                 "правила" => user_commands::rules::run(&ctx, &command).await,
                 "помощь" => user_commands::help::run(&ctx, &command).await,
