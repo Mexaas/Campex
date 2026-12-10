@@ -51,6 +51,10 @@ impl EventHandler for Handler {
         }
     }
     async fn guild_member_addition(&self, ctx: Context, member: Member) {
+        if let Err(why) = utils::announce_admins::run(&ctx, &member).await {
+            println!("utils::announce_admins::run error => {why:?}");
+        }
+
         if let Err(why) = modules::user_join::run(&ctx, &member).await {
             println!("modules::user_join::run error => {why:?}");
         }
