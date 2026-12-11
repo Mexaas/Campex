@@ -32,14 +32,14 @@ impl EventHandler for Handler {
 
         if let Interaction::Command(command) = &body {
             let result = match command.data.name.as_str() {
-                "бан" => admin_commands::ban::run(&ctx, &command).await,
-                "разбан" => admin_commands::unban::run(&ctx, &command).await,
-                "создать_верификацию" => admin_commands::set_verify::run(&ctx, &command).await,
-                "правила" => user_commands::rules::run(&ctx, &command).await,
-                "помощь" => user_commands::help::run(&ctx, &command).await,
-                "новый_текст" => admin_commands::add_text::run(&ctx, &command).await,
-                "мут" => admin_commands::mute::run(&ctx, &command).await,
-                "размут" => admin_commands::unmute::run(&ctx, &command).await,
+                "ban_command" => admin_commands::ban::run(&ctx, &command).await,
+                "unban_command" => admin_commands::unban::run(&ctx, &command).await,
+                "create_verify_command" => admin_commands::set_verify::run(&ctx, &command).await,
+                "rules_command" => user_commands::rules::run(&ctx, &command).await,
+                "help_command" => user_commands::help::run(&ctx, &command).await,
+                "new_text_command" => admin_commands::add_text::run(&ctx, &command).await,
+                "mute_command" => admin_commands::mute::run(&ctx, &command).await,
+                "unmute_command" => admin_commands::unmute::run(&ctx, &command).await,
                 _ => {
                     println!("interaction: Unknown command => {}", command.data.name);
                     Ok(())
