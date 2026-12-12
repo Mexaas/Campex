@@ -12,15 +12,23 @@ use serenity::all::{
 pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), serenity::Error> {
     let message_builder = CreateMessage::new()
         .content(
-            format!(
-                "# :flag_ru: Верификация\n:black_small_square: Нажмите на кнопку снизу, чтобы получить доступ к функционалу сервера\n\n# :flag_us: Verification\n:black_small_square: Click the button, to gain access to the server"
-            )
+r#"
+# :flag_ru: Верификация
+▪️ Добро пожаловать в IT и игровое сообщество! Здесь можно общаться с единомышленниками, находить тиммейтов и делиться опытом.
+▪️ Нажимая кнопку ниже, вы подтверждаете ознакомление и соглашаетесь с правилами сервера (`/правила`).
+▪️ Для навигации и просмотра всех доступных функций бота используйте команду `/помощь`.
+
+# :flag_us: Verification
+▪️ Welcome to our IT and gaming community! Chat with like-minded people, find teammates, and share your experience.
+▪️ By clicking the button below, you confirm that you have read and agreed to the server rules (`/rules`).
+▪️ Use the `/help` command to navigate the server and explore all available bot features.
+"#
         )
         .button(
             CreateButton::new("verify_button")
                 .custom_id("VERIFY_BUTTON")
                 .style(ButtonStyle::Success)
-                .emoji(ReactionType::Unicode(String::from("◻️")))
+                .emoji(ReactionType::Unicode(String::from("🔓")))
         );
 
     let interaction_builder = CreateInteractionResponseMessage::new()
