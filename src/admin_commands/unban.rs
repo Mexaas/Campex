@@ -10,6 +10,12 @@ use serenity::all::{
 };
 
 pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), serenity::Error> {
+    let access_roles: [RoleId; 3] = [
+        RoleId::new(1579740592571678851),
+        RoleId::new(1579740017671016528),
+        RoleId::new(1576176060981182584)
+    ];
+
     let remove_roles: [RoleId; 1] = [
         RoleId::new(1579775370809573477),
     ];
@@ -37,6 +43,22 @@ pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), sere
         }
 
         if let Some(guild_id) = command.guild_id {
+            if let Some(member) = &command.member {
+                for role_id in &member.roles {
+                    if !access_roles.contains(role_id) {
+                        let no_builder = CreateInteractionResponseMessage::new()
+                            .content("# :x: Ошибка\n:black_small_square: У вас недостаточно прав. Команда доступна от ` Low access `")
+                            .ephemeral(true);
+
+                        let response = CreateInteractionResponse::Message(no_builder);
+
+                        if let Err(why) = command.create_response(&ctx.http, response).await {
+                            println!("admin_commands::unban::run no_access error => {why:?}");
+                        }
+                    }
+                }
+            }
+
             if let Ok(user) = guild_id.member(&ctx.http, target_user_id).await {
                 let success_builder = CreateInteractionResponseMessage::new()
                     .content(

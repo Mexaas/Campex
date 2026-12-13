@@ -126,9 +126,6 @@ pub async fn run(ctx: &Context) {
             .description_localized("ru", "Перевод участника в режим заглушки")
             .description_localized("en-US", "Mutes a member")
             .description_localized("en-GB", "Mutes a member")
-            .default_member_permissions(
-                Permissions::ADMINISTRATOR
-            )
             .add_option(
                 CreateCommandOption::new(
                     CommandOptionType::User, "target_user", "mute target user"
