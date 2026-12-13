@@ -17,7 +17,7 @@ pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), sere
 
     let access_roles: [RoleId; 2] = [
         RoleId::new(1579740592571678851),
-        RoleId::new(1579740017671016528),
+        RoleId::new(1579740017671016528)
     ];
 
     let remove_roles: [RoleId; 1] = [
