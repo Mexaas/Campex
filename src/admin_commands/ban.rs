@@ -66,7 +66,7 @@ pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), sere
                 for role_id in &member.roles {
                     if !access_roles.contains(role_id) {
                         let no_builder = CreateInteractionResponseMessage::new()
-                            .content("# :x: Ошибка\n:black_small_square: У вас недостаточно прав. Команда доступна от ` Low access `")
+                            .content("# :x: Ошибка\n:black_small_square: У вас недостаточно прав. Команда доступна от ` Mid access `")
                             .ephemeral(true);
 
                         let response = CreateInteractionResponse::Message(no_builder);

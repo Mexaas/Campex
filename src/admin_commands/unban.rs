@@ -15,10 +15,9 @@ pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), sere
         ChannelId::new(1576189546784231494)
     ];
 
-    let access_roles: [RoleId; 3] = [
+    let access_roles: [RoleId; 2] = [
         RoleId::new(1579740592571678851),
         RoleId::new(1579740017671016528),
-        RoleId::new(1576176060981182584)
     ];
 
     let remove_roles: [RoleId; 1] = [
@@ -52,7 +51,7 @@ pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), sere
                 for role_id in &member.roles {
                     if !access_roles.contains(role_id) {
                         let no_builder = CreateInteractionResponseMessage::new()
-                            .content("# :x: Ошибка\n:black_small_square: У вас недостаточно прав. Команда доступна от ` Low access `")
+                            .content("# :x: Ошибка\n:black_small_square: У вас недостаточно прав. Команда доступна от ` Mid access `")
                             .ephemeral(true);
 
                         let response = CreateInteractionResponse::Message(no_builder);
