@@ -174,9 +174,6 @@ pub async fn run(ctx: &Context) {
             .description_localized("ru", "Убрать режим заглушки с участника")
             .description_localized("en-US", "Unmutes a member")
             .description_localized("en-GB", "Unmutes a member")
-            .default_member_permissions(
-                Permissions::ADMINISTRATOR
-            )
             .add_option(
                 CreateCommandOption::new(
                     CommandOptionType::User, "target_user", "unmute target user"
