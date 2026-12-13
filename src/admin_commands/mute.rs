@@ -8,6 +8,7 @@ use serenity::all::{
     EditMember,
     UserId,
     RoleId,
+    ChannelId,
     CreateMessage
 };
 
@@ -16,6 +17,9 @@ pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), sere
         RoleId::new(1579740592571678851),
         RoleId::new(1579740017671016528),
         RoleId::new(1576176060981182584)
+    ];
+    let log_channels: [ChannelId; 1] = [
+        ChannelId::new(1576189546784231494)
     ];
 
     let mut target_user: Option<UserId> = None;
@@ -97,6 +101,15 @@ pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), sere
         let response = CreateInteractionResponse::Message(builder);
         if let Err(why) = command.create_response(&ctx.http, response).await {
             println!("Backend modules::mute::run create_response [2] error => {why:?}");
+        }
+
+        for log_channel in log_channels {
+            let builder = CreateMessage::new()
+                .content(format!("# :microphone2: Логирование действий\nМодератор {} выключил звук участнику {}, по причине ` {} `, на ` {} ` минут", command.user.id, target_user, reason, duration));
+
+            if let Err(why) = log_channel.send_message(&ctx.http, builder).await {
+                println!("admin_commands::mute::run log_channel send error => {why:?}");
+            }
         }
     };
 

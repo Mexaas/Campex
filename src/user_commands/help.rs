@@ -7,9 +7,12 @@ pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), sere
     let builder = CreateInteractionResponseMessage::new()
         .content(
 format!(r#"
-# :map: Помощь от <@&{}>
+# :flag_ru: Помощь от <@&{}>
 ` /правила ` - выводит актуальные правила сервера
-"#, role_id)
+
+# :flag_us: Help by <@&{}>
+` /rules ` - show all server rules
+"#, role_id, role_id)
         )
         .ephemeral(true);
     let response = CreateInteractionResponse::Message(builder);

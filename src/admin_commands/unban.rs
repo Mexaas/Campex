@@ -4,12 +4,17 @@ use serenity::all::{
     UserId,
     RoleId,
     CreateMessage,
+    ChannelId,
     CommandDataOptionValue,
     CreateInteractionResponse,
     CreateInteractionResponseMessage
 };
 
 pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), serenity::Error> {
+    let log_channels: [ChannelId; 1] = [
+        ChannelId::new(1576189546784231494)
+    ];
+
     let access_roles: [RoleId; 3] = [
         RoleId::new(1579740592571678851),
         RoleId::new(1579740017671016528),
@@ -85,6 +90,15 @@ pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), sere
                     .content(format!("# :unlock: Вы были разблокированы\n:black_small_square: Вас разблокировал модератор: <@{}>", command.user.id));
                 if let Err(why) = target_user_id.dm(&ctx.http, dm_builder).await {
                     println!("Backend modules::mute::run dm_send error => {why:?}");
+                }
+
+                for log_channel in log_channels {
+                    let builder = CreateMessage::new()
+                        .content(format!("# :microphone2: Логирование действий\nМодератор {} включил звук участнику {}", command.user.id, user.user.id));
+
+                    if let Err(why) = log_channel.send_message(&ctx.http, builder).await {
+                        println!("admin_commands::unban::run log_channel send error => {why:?}");
+                    }
                 }
             }
         }
