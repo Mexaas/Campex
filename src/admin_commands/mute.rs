@@ -71,6 +71,8 @@ pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), sere
                     if let Err(why) = command.create_response(&ctx.http, response).await {
                         println!("admin_commands::mute::run no_access error => {why:?}");
                     }
+
+                    return Ok(());
                 }
             }
         }
