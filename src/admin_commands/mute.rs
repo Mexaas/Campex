@@ -106,7 +106,7 @@ pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), sere
 
         for log_channel in log_channels {
             let builder = CreateMessage::new()
-                .content(format!("# :mute: /mute\nМодератор <@{}> выключил звук участнику <@{}>, по причине ` {} `, на ` {} ` минут", command.user.id, target_user, reason, duration));
+                .content(format!("# :mute: /mute\n:black_small_square: Модератор <@{}> выключил звук участнику <@{}>, по причине ` {} `, на ` {} ` минут", command.user.id, target_user, reason, duration));
 
             if let Err(why) = log_channel.send_message(&ctx.http, builder).await {
                 println!("admin_commands::mute::run log_channel send error => {why:?}");

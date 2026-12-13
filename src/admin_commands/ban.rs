@@ -110,7 +110,7 @@ pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), sere
 
                 for log_channel in log_channels {
                     let builder = CreateMessage::new()
-                        .content(format!("# :lock: /ban\nМодератор <@{}> заблокировал участника <@{}>, по причине ` {} `", command.user.id, user.user.id, reason));
+                        .content(format!("# :lock: /ban\n:black_small_square: Модератор <@{}> заблокировал участника <@{}>, по причине ` {} `", command.user.id, user.user.id, reason));
 
                     if let Err(why) = log_channel.send_message(&ctx.http, builder).await {
                         println!("admin_commands::ban::run log_channel send error => {why:?}");

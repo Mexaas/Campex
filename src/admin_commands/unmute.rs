@@ -74,7 +74,7 @@ pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), sere
 
         for log_channel in log_channels {
             let builder = CreateMessage::new()
-                .content(format!("# :loud_sound: /unmute\nМодератор <@{}> включил звук участнику <@{}>", command.user.id, target_user));
+                .content(format!("# :loud_sound: /unmute\n:black_small_square: Модератор <@{}> включил звук участнику <@{}>", command.user.id, target_user));
 
             if let Err(why) = log_channel.send_message(&ctx.http, builder).await {
                 println!("admin_commands::unmute::run log_channel send error => {why:?}");
