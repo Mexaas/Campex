@@ -94,7 +94,7 @@ pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), sere
 
                 for log_channel in log_channels {
                     let builder = CreateMessage::new()
-                        .content(format!("# :unlock: /unban\nМодератор <@{}> включил звук участнику <@{}>", command.user.id, user.user.id));
+                        .content(format!("# :unlock: /unban\nМодератор <@{}> разблокировал участника <@{}>", command.user.id, user.user.id));
 
                     if let Err(why) = log_channel.send_message(&ctx.http, builder).await {
                         println!("admin_commands::unban::run log_channel send error => {why:?}");
