@@ -63,7 +63,7 @@ pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), sere
         }
         if let Some(guild_id) = command.guild_id {
             if let Some(member) = &command.member {
-                let no_access = member.roles.iter().any(|role_id| access_roles.contains(role_id));
+                let no_access = !member.roles.iter().any(|role_id| access_roles.contains(role_id));
                 if no_access {
                     let no_builder = CreateInteractionResponseMessage::new()
                         .content("# :x: Ошибка\n:black_small_square: У вас недостаточно прав. Команда доступна от ` Mid access `")
@@ -110,7 +110,7 @@ pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), sere
 
                 for log_channel in log_channels {
                     let builder = CreateMessage::new()
-                        .content(format!("# :microphone2: Логирование действий\nМодератор {} заблокировал участника {}, по причине ` {} `", command.user.id, user.user.id, reason));
+                        .content(format!("# :microphone2: Логирование действий\nМодератор <@{}> заблокировал участника <@{}>, по причине ` {} `", command.user.id, user.user.id, reason));
 
                     if let Err(why) = log_channel.send_message(&ctx.http, builder).await {
                         println!("admin_commands::ban::run log_channel send error => {why:?}");
