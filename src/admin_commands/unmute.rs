@@ -38,20 +38,19 @@ pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), sere
 
     if let Some(guild_id) = command.guild_id {
         if let Some(member) = &command.member {
-            for role_id in &member.roles {
-                if !access_roles.contains(role_id) {
-                    let no_builder = CreateInteractionResponseMessage::new()
-                        .content("# :x: Ошибка\n:black_small_square: У вас недостаточно прав. Команда доступна от ` Low access `")
-                        .ephemeral(true);
+            let no_access = member.roles.iter().any(|role_id| access_roles.contains(role_id));
+            if no_access {
+                let no_builder = CreateInteractionResponseMessage::new()
+                    .content("# :x: Ошибка\n:black_small_square: У вас недостаточно прав. Команда доступна от ` Low access `")
+                    .ephemeral(true);
 
-                    let response = CreateInteractionResponse::Message(no_builder);
+                let response = CreateInteractionResponse::Message(no_builder);
 
-                    if let Err(why) = command.create_response(&ctx.http, response).await {
-                        println!("admin_commands::unmute::run no_access error => {why:?}");
-                    }
-
-                    return Ok(());
+                if let Err(why) = command.create_response(&ctx.http, response).await {
+                    println!("admin_commands::unmute::run no_access error => {why:?}");
                 }
+
+                return Ok(());
             }
         }
 
