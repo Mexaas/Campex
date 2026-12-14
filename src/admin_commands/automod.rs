@@ -13,7 +13,7 @@ pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), sere
         }
     }
     let builder = CreateInteractionResponseMessage::new()
-        .content("# :while_check_mark: Автомод\n:black_small_square: Автомод успешно установлен")
+        .content("# :white_check_mark: Автомод\n:black_small_square: Автомод успешно установлен")
         .ephemeral(true);
     let response = CreateInteractionResponse::Message(builder);
 
