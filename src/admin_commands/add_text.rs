@@ -22,8 +22,8 @@ pub async fn run(ctx: &Context, command: &CommandInteraction) -> Result<(), sere
         .content(format!("{}", text))
         .allowed_mentions(
             CreateAllowedMentions::new()
-                .all_roles(false)
-                .everyone(true)
+                .all_roles(true)
+                .everyone(false)
         );
     if let Err(why) = command.channel_id.send_message(&ctx.http, main_builder).await {
         println!("Backend modules::add_text::run send_message error => {why:?}");
