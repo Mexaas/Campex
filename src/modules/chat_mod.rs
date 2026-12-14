@@ -12,7 +12,7 @@ pub async fn run(ctx: &Context, message: &Message, content: &Vec<String>) -> Res
         println!("Backend modules::chat_mod::run edit_member error => {why:?}");
     }
     let builder = CreateMessage::new()
-        .content(format!("# :flag_ru: Фильтрация чата\n:black_small_square: <@{}>, не ругайтесь в чате!\n> Заблокированное сообщение: ` {} `\n# :flag_us: Chat filter\n:black_small_square: <@{}>, do not use prohibited words here!\n> Blocked message: ` {} `", message.author.id, content.join(" "), message.author.id, content.join(" ")))
+        .content(format!("# :flag_ru: Фильтрация чата\n:black_small_square: <@{}>, не ругайтесь в чате!\n:black_small_square: Заблокированное сообщение: ` {} `\n# :flag_us: Chat filter\n:black_small_square: <@{}>, do not use prohibited words here!\n:black_small_square: Blocked message: ` {} `", message.author.id, content.join(" "), message.author.id, content.join(" ")))
         .reference_message(message);
     let warn_message = message.channel_id.send_message(&ctx.http, builder).await?;
 
@@ -20,7 +20,7 @@ pub async fn run(ctx: &Context, message: &Message, content: &Vec<String>) -> Res
     let sent_channel_id = warn_message.channel_id;
     let sent_id = warn_message.id;
     tokio::spawn(async move {
-        tokio::time::sleep(std::time::Duration::from_secs(6)).await;
+        tokio::time::sleep(std::time::Duration::from_secs(15)).await;
         if let Err(why) = sent_channel_id.delete_message(&http, sent_id).await {
             println!("Backend modules::chat_mod::run delete warning_message error => {why:?}");
         }
