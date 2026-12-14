@@ -32,7 +32,7 @@ impl EventHandler for Handler {
 
         if let Interaction::Command(command) = &body {
             let result = match command.data.name.as_str() {
-                "automod_setup" => admin_commands::automod::run(&ctx, &command).await,
+                "automod_create" => admin_commands::automod::run(&ctx, &command).await,
                 "ban_command" => admin_commands::ban::run(&ctx, &command).await,
                 "unban_command" => admin_commands::unban::run(&ctx, &command).await,
                 "create_verify_command" => admin_commands::set_verify::run(&ctx, &command).await,
