@@ -12,7 +12,7 @@ pub async fn run(ctx: &Context, message: &Message, content: &Vec<String>) -> Res
         println!("Backend modules::chat_mod::run edit_member error => {why:?}");
     }
     let builder = CreateMessage::new()
-        .content(format!("# :flag_ru: Фильтрация чата\n:black_small_square: <@{}>, не ругайтесь в чате!\n> Заблокированное сообщение: ` {} `\n# :flag_us: Chat filter\n:black_small_square: <@{}>, do not use prohibited words here!\n> Blocked message: ` {} `", message.author.id, content.join(" ")))
+        .content(format!("# :flag_ru: Фильтрация чата\n:black_small_square: <@{}>, не ругайтесь в чате!\n> Заблокированное сообщение: ` {} `\n# :flag_us: Chat filter\n:black_small_square: <@{}>, do not use prohibited words here!\n> Blocked message: ` {} `", message.author.id, content.join(" "), message.author.id, content.join(" ")))
         .reference_message(message);
     let warn_message = message.channel_id.send_message(&ctx.http, builder).await?;
 
