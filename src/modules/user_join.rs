@@ -35,7 +35,9 @@ pub async fn run(ctx: &Context, member: &Member) -> Result<(), serenity::Error> 
             })
             .unwrap_or_default();
         let builder_format = format!(
-            "# :bell: Оповещение\n<@{}>, не забудьте посетить каналы: {}",
+            "# :flag_ru: <@{}>, привет! Удели :one: минутку\n:black_small_square: Очень рады тебя видеть на нашем сервере. На данный момент мы добавляем все больше и больше функционала, в будущем хотим разработать свою игру-экономику\n:black_small_square: А пока мы советуем тебе посетить каналы: {}. Форумы на разные темы, со своими правилами и бонусами. Регулярно мы отчитываемся перед нашими пользователями в канале разработок, что нового, что предстоит и в таком роде. Очень надеемся, что ты останешься у нас\n\n# :flag_us: <@{}>, hello! Give a :one: minute\n:black_small_square: Very glad to see you on our server. At the moment, we are adding more and more functionality, and in the future we want to develop our own game-economy\n:black_small_square: In the meantime, we advise you to visit the channels: {}. Forums on various topics, with their own rules and bonuses. We regularly report to our users in the development channel about what's new, what's upcoming, and so on. We really hope you stay with us",
+            async_member.user.id,
+            into_links,
             async_member.user.id,
             into_links
         );
