@@ -4,6 +4,18 @@ pub async fn run(ctx: &Context) {
     let guild_id: GuildId = GuildId::new(1573313813024088094);
 
     let slash_commands: Vec<CreateCommand> = vec![
+        CreateCommand::new("automod_create")
+            .name_localized("ru", "создать_автомод")
+            .name_localized("en-US", "create_automod")
+            .name_localized("en-GB", "create_automod")
+            .description("create_automod_rules")
+            .description_localized("ru", "Добавляет автомод на ваш сервер")
+            .description_localized("en-US", "Add automod on your server")
+            .description_localized("en-GB", "Add automod on your server")
+            .default_member_permissions(
+                Permissions::ADMINISTRATOR
+            ),
+
         CreateCommand::new("create_verify_command")
             .name_localized("ru", "создать_верификацию")
             .name_localized("en-US", "create_verify")
