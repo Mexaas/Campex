@@ -4,3 +4,4 @@ pub mod unmute;
 pub mod set_verify;
 pub mod ban;
 pub mod unban;
+pub mod automod;
