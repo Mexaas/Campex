@@ -59,7 +59,7 @@ pub async fn run(ctx: &Context, new: &VoiceState, old: Option<&VoiceState>) -> R
                     }];
 
                     let builder = CreateChannel::new("")
-                        .name(format!("Канал {}", member.display_name()))
+                        .name(format!("🔊 ・ {}", member.display_name()))
                         .kind(ChannelType::Voice)
                         .permissions(permissions)
                         .category(create_channel_category_id);
