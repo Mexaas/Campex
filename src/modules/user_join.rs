@@ -3,9 +3,12 @@ use std::time::Duration;
 use std::collections::HashMap;
 
 pub async fn run(ctx: &Context, member: &Member) -> Result<(), serenity::Error> {
-    let role_id = RoleId::new(1576176219026624512);
+    let newbie_roles_id: [RoleId; 2] = [
+        RoleId::new(1576176219026624512),
+        RoleId::new(1574134757997158540)
+    ];
 
-    if let Err(why) = member.add_role(&ctx.http, role_id).await {
+    if let Err(why) = member.add_roles(&ctx.http, &newbie_roles_id).await {
         println!("Backend modules::user_join.rs::run error => {why:?}");
     }
     let target_channels: HashMap<&str, Vec<ChannelId>> = HashMap::from([
